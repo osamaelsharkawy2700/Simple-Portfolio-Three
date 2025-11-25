@@ -1,0 +1,312 @@
+:root {
+         --main_Color: #1abc9c;
+         --secondary_Color: #2c3e50;
+         --main_Padding_Top: 100px;
+         --main_Padding_Bottom: 100px;
+      }
+
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+ }
+ html {scroll-behavior: smooth;}
+ body {  font-family: "Cairo", sans-serif;}
+ ul {
+      list-style: none; 
+      margin: 0; 
+      padding: 0;
+    }
+a {text-decoration: none;}
+.container{
+            padding-left: 15px;
+            padding-right: 15px;
+            margin-left: auto;
+            margin-right: auto;
+          }  
+/* Small Screen*/                   
+@media (min-width:768px) {
+                            .container{width: 750px;}
+                         }
+/* Medium Screen*/                   
+@media (min-width:992px) {
+                            .container{width: 970px;}
+                         }
+/* Larg Screen*/                   
+@media (min-width:1200px) {
+                            .container{width: 1170px;}
+                         }
+/*Global Component*/  
+.main_heading {
+                 text-align: center;
+              }
+.main_heading h2 {
+                    font-size: 45px;
+                    font-weight: bolder;
+                    text-transform: uppercase;
+                    color: var(--secondary_Color);
+                 }
+.main_heading i {
+                  color: var(--secondary_Color);
+                  font-size: 25px;
+                  position: relative;
+                  padding: 20px;
+                  z-index: 10;
+                }
+.main_heading i::before {
+                           position: absolute;
+                           content: '';
+                           left: 40px;
+                           height: 5px;
+                           width: 90px;
+                           background-color: var(--secondary_Color);
+                        }                                                                                                                                          
+.main_heading i::after {
+                           position: absolute;
+                           content: '';
+                           right:  40px;
+                           height: 5px;
+                           width: 90px;
+                           background-color: var(--secondary_Color);
+
+                        }                                                                                                                                          
+/*Global Component*/                         
+/*Start of Header Section*/
+.header {
+           height: 100px;
+           width: 100%;
+           position: fixed;
+           z-index: 5;
+           background-color: var(--secondary_Color);
+        }
+.header .container {
+                     display: flex;
+                     justify-content: space-between;
+                     position: relative;
+                   }
+.header .container h1 {
+                         text-transform: uppercase;
+                         color: white;
+                         margin: 30px 5px;
+                         font-size: 30px;
+                      }
+@media(max-width:991px) {.header .container h1 {font-size: 25px;}}
+.header .container i {
+                         font-size: 25px;
+                         color: white;
+                         padding: 30px 0;
+                         padding-right: 50px;
+                     }                                                                                               
+@media(min-width:991px) {.header .container i {display: none;}}                                            
+.header .container ul {
+                         display: flex;
+                         align-items: center;
+                         gap: 20px;
+                      } 
+.header .container ul li a {
+                             font-size: 20px;
+                             text-transform: capitalize;
+                             color: white;
+                           }
+.header .container ul li a:hover {color: var(--main_Color);}                            
+@media(max-width:991px) {.header .container ul {display: none;}} 
+.header .container i:hover + ul {
+                                  display: flex;
+                                  flex-direction: column;
+                                  position: absolute;
+                                  left: 0;
+                                  top: 100px;
+                                  width: 30%;
+                                  background-color: var(--secondary_Color);
+                                  padding: 20px 10px;
+                                  border-top: 1px solid white;
+                                  border-bottom: 1px solid white;
+                                }
+/*End of Header Section*/
+/*Start of Landing Section*/
+.landing {
+           height: calc(100% - 100px);
+           background-color: var(--main_Color);
+           padding-top: var(--main_Padding_Top);
+           padding-bottom: var(--main_Padding_Bottom);
+         }
+.landing .container {text-align: center;} 
+.landing .container img {
+                           border-radius: 50%;
+                           margin: 30px 0;
+                           max-width: 300px;
+                           max-height: 300px;
+                        }
+.landing .container .main_heading h2 {color: white; font-size: 60px;} 
+.landing .container .main_heading i {color: white; font-size: 60px;} 
+.landing .container .main_heading i::before {background-color: white; font-size: 60px;} 
+.landing .container .main_heading i::after {background-color: white; font-size: 60px;} 
+
+.landing .container p {
+                        font-size: 25px;
+                        color: white;
+                        padding: 10px;
+                     }                                
+/*End of Landing Section*/
+/*End of Potfolio Section*/
+.portfolio {
+             padding-top: var(--main_Padding_Top);
+             padding-bottom: var(--main_Padding_Bottom);
+           }
+.portfolio .assets {
+                      display: grid;
+                      grid-template-columns: repeat(auto-fill,minmax(300px,1fr));
+                      gap: 30px;
+                      margin-top: 50px;
+                   }
+.portfolio .assets img {
+                          width: 100%;
+                          border-radius: 8px;
+                          position: relative;
+                       }
+.portfolio .assets img::before {
+                                 content: '';
+                                 position: absolute;
+                                 top: 0;
+                                 left: 0;
+                                 width: 100%;
+                                 height: 100%;
+                                 color: black;
+                               }                                                     
+/*End of Portfolio Section*/
+/*Start of About Section*/
+.about {
+         padding-top: var(--main_Padding_Top);
+         padding-bottom: var(--main_Padding_Bottom);
+         background-color: var(--main_Color);
+       }
+.about .container .main_heading h2 {color: white;} 
+.about .container .main_heading i {color: white; } 
+.about .container .main_heading i::before {background-color: white; } 
+.about .container .main_heading i::after {background-color: white;} 
+.about .container .info {
+                            display: flex;
+                            justify-content: center;
+                            gap: 30px;
+                            margin: 40px 150px;
+                        }
+.about .container .info p {
+                            color: white;
+                            font-size: 20px;
+                            line-height: 2;
+                            font-weight: normal;
+                          }
+.about .container .download {
+                              text-align: center;
+                            }
+.about .container .download input {
+                                    font-size: 20px;
+                                    padding: 20px 30px;
+                                    border-radius: 10px;
+                                    color: white;
+                                    border: none;
+                                    border: 2px solid white;
+                                    background-color: var(--main_Color);
+                                  }
+.about .container .download input:hover {
+                                          color: var(--main_Color);
+                                          background-color: white;
+                                        }
+/*End of About Section*/
+/*Start of Contact Section*/
+.contact {
+           padding-top: var(--main_Padding_Top);
+           padding-bottom: var(--main_Padding_Bottom);
+         }
+.contact form {
+                  text-align: center;
+                  display: flex;
+                  flex-direction: column;
+                  gap: 10px;
+              } 
+.contact form input[type='text'] ,
+.contact form input[type='email'] {
+                                      padding: 20px ;
+                                      margin: 5px auto;
+                                      width: 500px;
+                                      border: none;
+                                      border-bottom: 1px solid var(--main_Color);
+                                  }
+.contact form input[type='text']:focus ,
+.contact form input[type='email']:focus {outline: none;}   
+.contact form textarea {
+                         display: block;
+                         padding: 20px;
+                         margin: 5px auto;
+                         width: 500px;
+                         height: 150px; 
+                         border: none;
+                         border-bottom: 1px solid var(--main_Color);   
+                       }
+.contact form textarea:focus {outline: none;}   
+.contact form input[type='submit'] {
+                                      font-size: 25px;
+                                      color: white;
+                                      background-color: var(--main_Color);
+                                      padding: 20px 30px;
+                                      width: fit-content;
+                                      border: none;
+                                      border-radius: 10px;
+                                      margin: 20px auto;
+                                   }
+@media(width<767px) {
+                      .contact form input[type='text'] ,
+                      .contact form input[type='email'],
+                      .contact form textarea {width: 400px;}
+                    }                                   
+/*End of Contact Section*/
+/*Start of Foooter Section*/
+.footer {
+          padding-top: var(--main_Padding_Top);
+          background-color: var(--secondary_Color);
+        }
+.footer .container {
+                      display: grid;
+                      grid-template-columns: repeat(auto-fill,minmax(300px ,1fr));
+                      gap: 20px;
+                   } 
+.footer .container .box {
+                           text-align: center;
+                           color: white;
+                           margin-bottom: 60px;
+                        }
+.footer .container .second ul {
+                                 display: flex;
+                                 justify-content: center;
+                                 gap: 10px;
+                              }                        
+.footer .container .second ul .circle {
+                                        width: 50px;
+                                        height: 50px;
+                                        border-radius: 50%;
+                                        border: 2px solid  white;
+                                        background-color: var(--secondary_Color);
+                                      }
+.footer .container .second ul .circle:hover {background-color: white;}                                      
+.footer .container .box h3 {
+                              font-size: 30px;
+                              font-weight: bold;
+                              padding: 30px;                            
+                           } 
+.footer .container .box p {
+                             font-size: 18px;
+                             font-weight: 100;
+                             line-height: 1.5;
+                          }
+.footer .container .box p a {
+                              text-decoration: underline; 
+                              color: var(--main_Color);
+                              display: block;
+                            }
+.footer .copyright {
+                        padding: 30px ;
+                        background-color: #233547;
+                        text-align: center;
+                   }
+.footer .copyright p {left: 50%;}                                                                  
+/*End of Foooter Section*/
